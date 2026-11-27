@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AURAVIA by DIGISPARK | One Brain. Infinite Possibilities.</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #07090e;
+      --bg-card: #111522;
+      --bg-card-hover: #171d2e;
+      --primary: #3b82f6;
+      --secondary: #8b5cf6;
+      --accent-teal: #14b8a6;
+      --accent-green: #22c55e;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-color: rgba(255, 255, 255, 0.08);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Top Verification Bar */
+    .top-bar {
+      background: linear-gradient(90deg, #1d4ed8, #4f46e5);
+      color: #fff;
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 8px 15px;
+      letter-spacing: 0.3px;
+    }
+
+    /* Navbar */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 6%;
+      border-bottom: 1px solid var(--border-color);
+      background: rgba(7, 9, 14, 0.85);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      letter-spacing: 2px;
+      font-weight: 600;
+    }
+
+    .btn-gradient {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #fff;
+      padding: 10px 22px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: inline-block;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-gradient:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(99, 102, 241, 0.35);
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 70px 6% 60px;
+      background: radial-gradient(circle at top, rgba(59, 130, 246, 0.15), transparent 60%);
+    }
+
+    .tagline {
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, #60a5fa, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      max-width: 680px;
+      margin: 0 auto 32px;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    .hero-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-main);
+      padding: 12px 26px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: background 0.2s;
+    }
+
+    .btn-outline:hover {
+      background: var(--bg-card-hover);
+    }
+
+    /* Section Styling */
+    section {
+      padding: 60px 6%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 45px;
+    }
+
+    .section-header h2 {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    /* Ecosystem Grid (3 Pillars) */
+    .ecosystem-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .eco-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 28px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .eco-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(96, 165, 250, 0.4);
+    }
+
+    .eco-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .badge-neuro { background: rgba(20, 184, 166, 0.15); color: #2dd4bf; }
+    .badge-nexus { background: rgba(139, 92, 246, 0.15); color: #c084fc; }
+    .badge-vajra { background: rgba(34, 197, 94, 0.15); color: #4ade80; }
+
+    .eco-card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 10px;
+    }
+
+    .eco-card p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    /* Pricing Grid */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 22px;
+    }
+
+    .price-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .price-card.featured {
+      border: 2px solid var(--primary);
+      background: linear-gradient(180deg, rgba(59, 130, 246, 0.08), var(--bg-card));
+    }
+
+    .popular-tag {
+      position: absolute;
+      top: -12px;
+      right: 20px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 12px;
+      border-radius: 20px;
+    }
+
+    .plan-name {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .plan-price {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .plan-price span {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .plan-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .feature-list {
+      list-style: none;
+      margin-bottom: 26px;
+    }
+
+    .feature-list li {
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+      color: #cbd5e1;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .feature-list li::before {
+      content: "✓";
+      color: var(--accent-green);
+      font-weight: 800;
+    }
+
+    /* Vajra Shield Banner */
+    .vajra-banner {
+      background: linear-gradient(135deg, rgba(20, 83, 45, 0.35), rgba(17, 21, 34, 0.9));
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      border-radius: 18px;
+      padding: 32px;
+      margin-top: 35px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .vajra-info h3 {
+      font-size: 1.4rem;
+      color: #4ade80;
+      margin-bottom: 6px;
+    }
+
+    .vajra-info p {
+      color: #cbd5e1;
+      font-size: 0.95rem;
+    }
+
+    /* Demo CTA Box */
+    .demo-box {
+      text-align: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 50px 25px;
+      margin-top: 20px;
+    }
+
+    .demo-box h2 {
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+
+    .demo-box p {
+      color: var(--text-muted);
+      margin-bottom: 25px;
+      font-size: 1.05rem;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-color);
+      padding: 45px 6% 90px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-details {
+      margin-bottom: 18px;
+      line-height: 1.8;
+    }
+
+    .footer-details strong {
+      color: var(--text-main);
+    }
+
+    /* Floating WhatsApp Button */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background-color: #25d366;
+      color: #fff;
+      padding: 13px 22px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 999;
+      transition: transform 0.2s;
+    }
+
+    .whatsapp-float:hover {
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Udyam & Brand Bar -->
+  <div class="top-bar">
+    DIGISPARK | UDYAM-OD-12-0045138 | Jagatsinghpur, Odisha | FINAL PRODUCT: AURAVIA
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="brand">
+      <div class="brand-title">🧠 AURAVIA</div>
+      <div class="brand-sub">BY DIGISPARK</div>
+    </div>
+    <a href="#pricing" class="btn-gradient">Get Started →</a>
+  </header>
+
+  <!-- Hero Section -->
+  <div class="hero">
+    <div class="tagline">✦ ONE BRAIN. INFINITE POSSIBILITIES. ✦</div>
+    <h1>Your Business Will Now<br><span>Run On Auto Pilot!</span></h1>
+    <p>
+      AURAVIA by DIGISPARK एक स्मार्ट ऑल-इन-वन इकोसिस्टम है जो <strong>AI + Cyber Security + Revenue Automation</strong> को एक साथ जोड़ता है। अब मैन्युअल काम की झंझट खत्म।
+    </p>
+    <div class="hero-buttons">
+      <a href="https://wa.me/91XXXXXXXXXX?text=Hi%20DIGISPARK,%20mujhe%20AURAVIA%20ka%205-minute%20Free%20Demo%20chahiye." target="_blank" class="btn-gradient">
+        WhatsApp Pe Baat Karo →
+      </a>
+      <a href="#pricing" class="btn-outline">Plans & Pricing Dekhein</a>
+    </div>
+  </div>
+
+  <!-- 3-in-1 Ecosystem Section -->
+  <section id="ecosystem">
+    <div class="section-header">
+      <h2>No New Project – Only One Brain</h2>
+      <p>एक ही प्लेटफॉर्म के अंदर तीन शक्तिशाली बिज़नेस इंजन</p>
+    </div>
+
+    <div class="ecosystem-grid">
+      <div class="eco-card">
+        <span class="eco-badge badge-neuro">AUTOMATION ENGINE</span>
+        <h3>NeuroAuto</h3>
+        <p>Smart Minds, Automated Futures. 24/7 AI चैटबॉट, ईमेल ऑटोमेशन, और स्मार्ट वर्कफ़्लो मैनेजमेंट जो आपके बिज़नेस को बिना रुके चलाता है।</p>
+      </div>
+
+      <div class="eco-card">
+        <span class="eco-badge badge-nexus">REVENUE & ANALYTICS</span>
+        <h3>NEXUS</h3>
+        <p>Order + Payment Auto Tracking, प्रेडिक्टिव एनालिटिक्स रिपोर्ट्स और डेटा विज़ुअलाइज़ेशन ताकि आपका रेवेन्यू लगातार बढ़ता रहे।</p>
+      </div>
+
+      <div class="eco-card">
+        <span class="eco-badge badge-vajra">CYBER SHIELD</span>
+        <h3>VAJRA PRO</h3>
+        <p>भारत का सबसे किफायती साइबर सुरक्षा कवच। आपकी वेबसाइट, क्लाइंट डेटा और ऑनलाइन पेमेंट्स की 24/7 सुरक्षा।</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Unified Pricing Section -->
+  <section id="pricing">
+    <div class="section-header">
+      <h2>AURAVIA Smart Business Plans</h2>
+      <p>मुफ्त ट्रायल से शुरुआत करें या अपने बिज़नेस के अनुसार सही प्लान चुनें</p>
+    </div>
+
+    <div class="pricing-grid">
+      <!-- Free Trial Tier -->
+      <div class="price-card">
+        <div>
+          <div class="plan-name">0. Free Trial</div>
+          <div class="plan-price">₹0 <span>/ हमेशा के लिए</span></div>
+          <div class="plan-desc">शुरुआती अनुभव और टेस्टिंग के लिए</div>
+          <ul class="feature-list">
+            <li>Basic Workflow Automation</li>
+            <li>AI Chatbot (Limited Queries)</li>
+            <li>Basic Data Visualization Trial</li>
+          </ul>
+        </div>
+        <a href="https://wa.me/91XXXXXXXXXX?text=Hi,%20mujhe%20AURAVIA%20Free%20Trial%20activate%20karna%20hai." target="_blank" class="btn-outline" style="text-align:center;">Free Trial Shuru Karein</a>
+      </div>
+
+      <!-- Starter Plan -->
+      <div class="price-card">
+        <div>
+          <div class="plan-name">1. Starter Plan</div>
+          <div class="plan-price">₹999 <span>/ महीना</span></div>
+          <div class="plan-desc">नए बिज़नेस और स्टार्टअप्स के लिए</div>
+          <ul class="feature-list">
+            <li>1 Year Hosting + Free SSL</li>
+            <li>1 Professional Business Email</li>
+            <li>Order + Payment Auto Tracking</li>
+            <li>Dedicated Customer Support</li>
+          </ul>
+        </div>
+        <a href="https://wa.me/91XXXXXXXXXX?text=Hi,%20mujhe%20Starter%20Plan%20(Rs.999)%20lena%20hai." target="_blank" class="btn-outline" style="text-align:center;">Starter Chunein</a>
+      </div>
+
+      <!-- Pro Plan -->
+      <div class="price-card featured">
+        <span class="popular-tag">MOST POPULAR</span>
+        <div>
+          <div class="plan-name">2. Pro Growth</div>
+          <div class="plan-price">₹3,999 <span>/ महीना</span></div>
+          <div class="plan-desc">तेज़ी से बढ़ते बिज़नेस और ऑटोमेशन के लिए</div>
+          <ul class="feature-list">
+            <li>Advanced Hosting + Free Domain</li>
+            <li>Full Email Automation + SEO</li>
+            <li>Advanced AI Integration</li>
+            <li>Predictive Analytics & Reports</li>
+          </ul>
+        </div>
+        <a href="https://wa.me/91XXXXXXXXXX?text=Hi,%20mujhe%20Pro%20Growth%20Plan%20(Rs.3999)%20ka%20demo%20chahiye." target="_blank" class="btn-gradient" style="text-align:center;">Start Automation →</a>
+      </div>
+
+      <!-- Enterprise Plan -->
+      <div class="price-card">
+        <div>
+          <div class="plan-name">3. Enterprise Premium</div>
+          <div class="plan-price">₹9,999 <span>/ महीना</span></div>
+          <div class="plan-desc">बड़े उद्यमों और फुल ऑटो-पायलट के लिए</div>
+          <ul class="feature-list">
+            <li>High-Speed Cloud Hosting + Security</li>
+            <li>Custom AI Scripts & Workflows</li>
+            <li>Complete Marketing & Webinar Suite</li>
+            <li>Priority 24/7 VIP Support</li>
+          </ul>
+        </div>
+        <a href="https://wa.me/91XXXXXXXXXX?text=Hi,%20mujhe%20Enterprise%20Premium%20Plan%20(Rs.9999)%20ke%20baare%20mein%20jaanna%20hai." target="_blank" class="btn-outline" style="text-align:center;">Enterprise Book Karein</a>
+      </div>
+    </div>
+
+    <!-- Vajra Pro Cyber Shield Add-on -->
+    <div class="vajra-banner">
+      <div class="vajra-info">
+        <h3>🛡️ VAJRA PRO – ₹499 Only</h3>
+        <p>India's Most Affordable Cyber Shield — किसी भी प्लान के साथ जोड़ें और अपने बिज़नेस को हैकर्स व साइबर खतरों से सुरक्षित रखें।</p>
+      </div>
+      <a href="https://wa.me/91XXXXXXXXXX?text=Hi,%20mujhe%20VAJRA%20PRO%20Cyber%20Shield%20(Rs.499)%20activate%20karna%20hai." target="_blank" class="btn-gradient">Add Cyber Shield →</a>
+    </div>
+  </section>
+
+  <!-- Free Demo CTA -->
+  <section>
+    <div class="demo-box">
+      <h2>Free Demo Chahiye?</h2>
+      <p>WhatsApp Karo – सिर्फ 5 Minute Me Live Demo Mil Jayega!</p>
+      <a href="https://wa.me/91XXXXXXXXXX?text=Hi%20Manoj,%20mujhe%20AURAVIA%20ka%205-minute%20Free%20Demo%20chahiye!" target="_blank" class="btn-gradient" style="font-size: 1.05rem; padding: 14px 32px;">
+        WhatsApp Pe Baat Karo →
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-details">
+      <strong>Manoj Mandal | DIGISPARK</strong><br>
+      Raghunathpur, Jagatsinghpur, Odisha - 754132<br>
+      Udyam Registration No: <strong>UDYAM-OD-12-0045138</strong>
+    </div>
+    <p>© 2026 DIGISPARK | AURAVIA – One Brain. Infinite Possibilities.</p>
+    <p style="font-size: 0.78rem; margin-top: 6px;">NEUROAUTO + NEXUS + VAJRA PRO – All Inside AURAVIA</p>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me/91XXXXXXXXXX?text=Hi%20DIGISPARK,%20mujhe%20AURAVIA%20ke%20baare%20mein%20jaankari%20chahiye." target="_blank" class="whatsapp-float">
+    💬 WhatsApp
+  </a>
+
+</body>
+</html>
